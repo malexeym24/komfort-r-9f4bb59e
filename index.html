@@ -157,7 +157,7 @@ function itemsTable(rs) {
     const mo = x.purch ? (x.retail/x.purch-1)*100 : null, mn = x.purch ? (x.nw/x.purch-1)*100 : null;
     const disc = x.retail ? Math.round((1 - x.nw/x.retail)*100) : 0;
     const badges = (x.min?'<span class="badge">цена уже на минимуме</span>':'')+(x.reb?'<span class="badge">докупали после последней продажи</span>':'')+(x.other?'<span class="badge">есть в других магазинах</span>':'');
-    b += '<tr><td class="code">'+esc(x.code)+'</td><td class="l nm">'+esc(x.name)+badges+'</td><td class="l">'+CATS[x.cat].replace('Без продаж ','')+'</td>'
+    b += '<tr><td class="code">'+esc(x.code)+'</td><td class="l nm">'+esc(x.name)+badges+'</td><td class="l" style="white-space:nowrap">'+CATS[x.cat].replace('Без продаж ','')+'</td>'
       + '<td>'+fq(x.q)+'</td><td>'+fm(x.purch)+'</td><td>'+fm(x.retail)+'</td><td class="newp">'+fm(x.nw)+'</td><td>'+(disc?'-'+disc+'%':'')+'</td>'
       + '<td>'+fp(mo)+'</td><td class="'+cls(mn)+'">'+fp(mn)+'</td><td>'+fm(x.zak)+'</td><td class="l">'+saleTxt(x)+'</td><td>'+dd(x.lastIn)+'</td></tr>';
   }
